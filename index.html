@@ -3,153 +3,273 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Professional CV</title>
+    <title>Muath Alshabnan | Professional CV</title>
+    <!-- إضافة أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #2563eb;
-            --text-color: #1f2937;
-            --bg-color: #f3f4f6;
-            --card-bg: #ffffff;
+            --primary: #0f172a; /* كحلي ملكي */
+            --accent: #2563eb;  /* أزرق حيوي */
+            --text-main: #334155;
+            --text-light: #64748b;
+            --bg-body: #f8fafc;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            padding: 20px;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 40px 20px;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 300px 1fr; /* تصميم العمود الجانبي */
         }
 
-        header {
-            text-align: center;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 30px;
+        /* العمود الجانبي */
+        .sidebar {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 40px 30px;
+        }
+
+        .profile-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .profile-header p {
+            color: #94a3b8;
+            font-size: 0.9rem;
             margin-bottom: 30px;
+            font-weight: 500;
         }
 
-        header h1 {
-            font-size: 2.5rem;
-            color: #111827;
-            margin-bottom: 10px;
+        .sidebar-section {
+            margin-bottom: 35px;
         }
 
-        header p {
-            color: #4b5563;
+        .sidebar-section h2 {
             font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+        }
+
+        .contact-info p {
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: var(--accent);
+            width: 15px;
+            text-align: center;
+        }
+
+        /* الجزء الأساسي */
+        .main-content {
+            padding: 50px;
         }
 
         section {
-            margin-bottom: 30px;
+            margin-bottom: 40px;
         }
 
-        section h2 {
-            color: var(--primary-color);
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .education-item {
-            margin-bottom: 15px;
-        }
-
-        .education-item h3 {
-            font-size: 1.2rem;
-            color: #1f2937;
-        }
-
-        .education-item p {
-            color: #6b7280;
-        }
-
-        .skills-list {
+        .section-title {
             display: flex;
+            align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
         }
 
-        .skill-badge {
-            background: #eff6ff;
-            color: var(--primary-color);
-            padding: 8px 16px;
-            border-radius: 20px;
+        .summary p {
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            border-left: 1px solid #e2e8f0;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+        }
+
+        .timeline-item .date {
+            font-size: 0.85rem;
+            color: var(--accent);
             font-weight: 600;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: #f1f5f9;
+            padding: 10px 15px;
+            border-radius: 8px;
             font-size: 0.9rem;
-            border: 1px solid #bfdbfe;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
         }
 
         .btn-linkedin {
             display: inline-flex;
             align-items: center;
-            background-color: #0077b5;
+            gap: 8px;
+            background-color: var(--accent);
             color: white;
-            padding: 12px 24px;
-            border-radius: 6px;
+            padding: 12px 25px;
+            border-radius: 50px;
             text-decoration: none;
-            font-weight: bold;
-            transition: background-color 0.3s;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.2s;
             margin-top: 10px;
         }
 
         .btn-linkedin:hover {
-            background-color: #005582;
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
         }
 
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            color: #9ca3af;
-            font-size: 0.9rem;
+        /* التجاوب مع الجوال */
+        @media (max-width: 768px) {
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                padding: 30px;
+                text-align: center;
+            }
+            .contact-info p {
+                justify-content: center;
+            }
+            .main-content {
+                padding: 30px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- الهيدر: الاسم والتخصص -->
-        <header>
-            <h1>muath alshabnan</h1>
-            <p>Computer Science / IT Student</p>
-        </header>
-
-        <!-- التعليم -->
-        <section>
-            <h2>Education</h2>
-            <div class="education-item">
-                <h3>Shaqra University</h3>
-                <p>Bachelor's Degree in Computer Science / Information Technology</p>
-                <p><strong>Expected Graduation:</strong> 2028</p>
+    <div class="cv-container">
+        <!-- الجانب الأيسر: معلومات التواصل والمهارات التقنية -->
+        <aside class="sidebar">
+            <div class="profile-header">
+                <h1>Muath Alshabnan</h1>
+                <p>CS / IT Student & Tech Enthusiast</p>
             </div>
-        </section>
 
-        <!-- الشهادات والمهارات -->
-        <section>
-            <h2>Certificates & Skills</h2>
-            <div class="skills-list">
-                <span class="skill-badge">Python Certified</span>
-                <span class="skill-badge">HTML5 Certified</span>
+            <div class="sidebar-section contact-info">
+                <h2>Contact</h2>
+                <p><i class="fas fa-phone"></i> 0551101206</p>
+                <p><i class="fas fa-envelope"></i> m.alshabnan@email.com</p>
+                <p><i class="fas fa-location-dot"></i> Riyadh, Saudi Arabia</p>
+                <p><i class="fas fa-globe"></i> github.com/muath</p>
             </div>
-        </section>
 
-        <!-- التواصل وحساب لينكد إن -->
-        <section>
-            <h2>Connect With Me</h2>
-            <p style="margin-bottom: 15px;">Feel free to reach out for collaborations or professional opportunities.</p>
-            <!-- استبدل الرابط أدناه برابط حسابك الحقيقي في لينكد إن -->
-            <a href="https://www.linkedin.com/in/muath-altamimi-371b36409?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="btn-linkedin">
+            <div class="sidebar-section">
+                <h2>Core Skills</h2>
+                <div class="skill-tag" style="font-size: 0.9rem; line-height: 2;">
+                    <p>• Python Development</p>
+                    <p>• Web Technologies (HTML5/CSS3)</p>
+                    <p>• Problem Solving</p>
+                    <p>• Team Collaboration</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Languages</h2>
+                <p style="font-size: 0.9rem;">Arabic (Native)</p>
+                <p style="font-size: 0.9rem;">English (Professional)</p>
+            </div>
+        </aside>
+
+        <!-- الجانب الأيمن: المحتوى الرئيسي -->
+        <main class="main-content">
+            
+            <section class="summary">
+                <h2 class="section-title"><i class="fas fa-user"></i> Professional Summary</h2>
+                <p>
+                    A dedicated Computer Science student at Shaqra University with a passion for software development and web technologies. 
+                    Proven ability to learn new programming languages quickly, holding certifications in Python and HTML5. 
+                    Looking to leverage technical skills in a professional environment.
+                </p>
+            </section>
+
+            <section class="education">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div class="timeline-item">
+                    <h3>Bachelor of Computer Science / IT</h3>
+                    <p>Shaqra University</p>
+                    <span class="date">Expected Graduation: 2028</span>
+                </div>
+            </section>
+
+            <section class="certificates">
+                <h2 class="section-title"><i class="fas fa-award"></i> Certifications</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <span>Python Certified</span>
+                        <i class="fab fa-python" style="color: #3776ab;"></i>
+                    </div>
+                    <div class="skill-item">
+                        <span>HTML5 Certified</span>
+                        <i class="fab fa-html5" style="color: #e34f26;"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="connect">
+                <h2 class="section-title"><i class="fas fa-link"></i> Professional Network</h2>
+                <p>Stay updated with my latest projects and professional journey.</p>
+                <a href="https://www.linkedin.com/in/muath-altamimi-371b36409" target="_blank" class="btn-linkedin">
+                    <i class="fab fa-linkedin"></i> View LinkedIn Profile
+                </a>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p style="text-align: center; color: #94a3b8; margin-top: 20px; font-size: 0.8rem;">
+            &copy; 2026 Muath Alshabnan | Designed with Professional Standards
+        </p>
+    </footer>
+
+</body>
+</html>
